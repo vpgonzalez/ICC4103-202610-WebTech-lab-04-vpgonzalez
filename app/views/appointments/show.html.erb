@@ -1,0 +1,32 @@
+<h1>Appointment Details</h1>
+
+<p><strong>Date:</strong> <%= @appointment.date.strftime("%B %d, %Y %H:%M") %>
+<p><strong>Reason:</strong> <%= @appointment.reason %></p>
+<p><strong>Status:</strong> <%= @appointment.status.capitalize %>
+
+<p>
+  <strong>Pet:</strong>
+  <%= link_to @appointment.pet.name, pet_path(@appointment.pet) %>
+</p>
+
+<p>
+  <strong>Vet:</strong>
+  <%= link_to "#{@appointment.vet.first_name} #{@appointment.vet.last_name}", vet_path(@appointment.vet) %>
+</p>
+
+<h2>Treatments</h2>
+
+<ul>
+  <% @appointment.treatments.each do |t| %>
+    <li>
+      <strong>Name:</strong> <%= t.name %><br>
+      <strong>Medication:</strong> <%= t.medication %><br>
+      <strong>Dosage:</strong> <%= t.dosage %><br>
+      <strong>Administered at:</strong> <%= t.administered_at.strftime("%B %d, %Y %H:%M") %><br>
+      <strong>Notes:</strong> <%= t.notes %>
+    </li>
+    <br>
+  <% end %>
+</ul>
+
+<p><%= link_to "Back to Appointments", appointments_path %></p>

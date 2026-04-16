@@ -1,0 +1,28 @@
+<h1>Owners</h1>
+
+<table border="1">
+  <thead>
+    <tr>
+      <th>Full name</th>
+      <th>Email</th>
+      <th>Phone</th>
+      <th>Number of pets</th>
+    </tr>
+  </thead>
+
+  <tbody>
+    <% @owners.each do |owner| %>
+      <tr>
+        <td>
+          <%= link_to "#{owner.first_name} #{owner.last_name}", owner_path(owner) %>
+        </td>
+        <td><%= owner.email %></td>
+        <td><%= owner.phone %></td>
+        <td><%= owner.pets.count %></td>
+      </tr>
+    <% end %>
+  </tbody>
+</table>
+
+
+
