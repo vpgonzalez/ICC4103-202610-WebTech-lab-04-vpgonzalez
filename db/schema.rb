@@ -28,7 +28,6 @@ ActiveRecord::Schema[8.1].define(version: 2026_04_09_131826) do
     t.string "first_name"
     t.string "last_name"
     t.string "phone"
-    t.string "string"
     t.datetime "updated_at", null: false
   end
 

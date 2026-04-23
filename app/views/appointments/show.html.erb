@@ -1,32 +1,40 @@
-<h1>Appointment Details</h1>
+<h1 class="mb-4">Appointment details</h1>
 
-<p><strong>Date:</strong> <%= @appointment.date.strftime("%B %d, %Y %H:%M") %>
-<p><strong>Reason:</strong> <%= @appointment.reason %></p>
-<p><strong>Status:</strong> <%= @appointment.status.capitalize %>
+<div class="card shadow-sm">
+  <div class="card-body">
 
-<p>
-  <strong>Pet:</strong>
-  <%= link_to @appointment.pet.name, pet_path(@appointment.pet) %>
-</p>
+    <h4 class="card-title mb-3">
+      <%= @appointment.date.strftime("%d-%m-%Y %H:%M") %>
+    </h4>
 
-<p>
-  <strong>Vet:</strong>
-  <%= link_to "#{@appointment.vet.first_name} #{@appointment.vet.last_name}", vet_path(@appointment.vet) %>
-</p>
+    <p>
+      <strong>Pet:</strong>
+      <%= link_to @appointment.pet&.name || "No pet", pet_path(@appointment.pet) if @appointment.pet %>
+    </p>
 
-<h2>Treatments</h2>
+    <p>
+      <strong>Vet:</strong>
+      Dr. <%= link_to "#{@appointment.vet.first_name} #{@appointment.vet.last_name}", vet_path(@appointment.vet) %>
+    </p>
 
-<ul>
-  <% @appointment.treatments.each do |t| %>
-    <li>
-      <strong>Name:</strong> <%= t.name %><br>
-      <strong>Medication:</strong> <%= t.medication %><br>
-      <strong>Dosage:</strong> <%= t.dosage %><br>
-      <strong>Administered at:</strong> <%= t.administered_at.strftime("%B %d, %Y %H:%M") %><br>
-      <strong>Notes:</strong> <%= t.notes %>
-    </li>
-    <br>
-  <% end %>
-</ul>
+    <p><strong>Reason:</strong> <%= @appointment.reason %></p>
 
-<p><%= link_to "Back to Appointments", appointments_path %></p>
+    <p>
+      <strong>Status:</strong>
+      <% case @appointment.status %>
+      <% when "scheduled" %>
+        <span class="badge bg-primary">Scheduled</span>
+      <% when "in_progress" %>
+        <span class="badge bg-warning text-dark">In Progress</span>
+      <% when "completed" %>
+        <span class="badge bg-success">Completed</span>
+      <% when "cancelled" %>
+        <span class="badge bg-danger">Cancelled</span>
+      <% else %>
+        <span class="badge bg-secondary">Unknown</span>
+      <% end %>
+    </p>
+
+    <%= link_to "Back", appointments_path, class: "btn btn-secondary mt-3" %>
+  </div>
+</div>

@@ -3,7 +3,6 @@ class CreateOwners < ActiveRecord::Migration[8.1]
     create_table :owners do |t|
       t.string :first_name
       t.string :last_name
-      t.string :string
       t.string :email
       t.string :phone
       t.text :address

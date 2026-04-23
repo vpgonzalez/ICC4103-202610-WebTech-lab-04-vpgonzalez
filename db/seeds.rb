@@ -45,7 +45,7 @@ puts "Creating pets..."
 
 pet_1 = owner_1.pets.create(
     name: "Rocco",
-    species: "Dog",
+    species: "dog",
     breed: "Akita",
     date_of_birth: Date.new(2018, 9, 23),
     weight: 45.7
@@ -53,7 +53,7 @@ pet_1 = owner_1.pets.create(
 
 pet_2 = owner_1.pets.create(
     name: "Milo",
-    species: "Rabbit",
+    species: "rabbit",
     breed: "Mini Lop",
     date_of_birth: Date.new(2024, 5, 12),
     weight: 15.7
@@ -61,7 +61,7 @@ pet_2 = owner_1.pets.create(
 
 pet_3 = owner_2.pets.create(
     name: "Peludito",
-    species: "Dog",
+    species: "dog",
     breed: "Pomerania",
     date_of_birth: Date.new(2022, 8, 23),
     weight: 20.4
@@ -69,7 +69,7 @@ pet_3 = owner_2.pets.create(
 
 pet_4 = owner_2.pets.create(
     name: "Luna",
-    species: "Ferret",
+    species: "ferret",
     breed: "Silver",
     date_of_birth: Date.new(2015, 12, 24),
     weight: 8.9
@@ -77,7 +77,7 @@ pet_4 = owner_2.pets.create(
 
 pet_5 = owner_3.pets.create(
     name: "Benito",
-    species: "Dog",
+    species: "dog",
     breed: "Husky siberiano",
     date_of_birth: Date.new(2024, 2, 12),
     weight: 50.7
@@ -85,7 +85,7 @@ pet_5 = owner_3.pets.create(
 
 pet_6 = owner_3.pets.create(
     name: "Elvis",
-    species: "Cat",
+    species: "cat",
     breed: "Siames",
     date_of_birth: Date.new(2010, 10, 16),
     weight: 25.2
@@ -140,7 +140,7 @@ appointment_4 = Appointment.create(
     vet: vet_1,
     date: DateTime.new(2026, 4, 13, 12, 0, 0),
     reason: "Vaccination",
-    status: 3
+    status: 2
 )
 
 appointment_5 = Appointment.create(

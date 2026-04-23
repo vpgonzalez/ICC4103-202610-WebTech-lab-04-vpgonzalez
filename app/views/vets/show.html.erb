@@ -1,18 +1,15 @@
-<h1>Vet Details</h1>
+<h1 class="mb-4">Vet details</h1>
 
-<p><strong>Name:</strong> <%= @vet.first_name %> <%= @vet.last_name %></p>
-<p><strong>Email:</strong> <%= @vet.email %></p>
-<p><strong>Phone:</strong> <%= @vet.phone %></p>
-<p><strong>Specialization:</strong> <%= @vet.specialization %></p>
+<div class="card shadow-sm">
+  <div class="card-body">
+    <h4 class="card-title mb-3">
+      Dr. <%= @vet.first_name %> <%= @vet.last_name %>
+    </h4>
 
-<h2>Appointments</h2>
+    <p><strong>Email:</strong> <%= @vet.email %></p>
+    <p><strong>Phone:</strong> <%= @vet.phone %></p>
+    <p><strong>Specialization:</strong> <%= @vet.specialization %></p>
 
-<ul>
-  <% @vet.appointments.each do |appointment| %>
-    <li>
-      <%= link_to appointment.date, appointment_path(appointment) %>
-    </li>
-  <% end %>
-</ul>
-
-<p><%= link_to "Back to Vets", vets_path %></p>
+    <%= link_to "Back", vets_path, class: "btn btn-secondary mt-3" %>
+  </div>
+</div>

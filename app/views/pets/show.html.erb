@@ -1,24 +1,21 @@
-<h1>Pet Details</h1>
+<h1 class="mb-4">Pet details</h1>
 
-<p><strong>Name:</strong> <%= @pet.name %></p>
-<p><strong>Species:</strong> <%= @pet.species %></p>
-<p><strong>Breed:</strong> <%= @pet.breed %></p>
-<p><strong>Date of birth:</strong> <%= @pet.date_of_birth.strftime("%B %d, %Y") %>
-<p><strong>Weight:</strong> <%= @pet.weight %> kg</p>
+<div class="card shadow-sm">
+  <div class="card-body">
+    <h4 class="card-title mb-3">
+      <%= @pet.name %>
+    </h4>
 
-<p>
-  <strong>Owner:</strong>
-  <%= link_to "#{@pet.owner.first_name} #{@pet.owner.last_name}", owner_path(@pet.owner) %>
-</p>
+    <p><strong>Species:</strong> <%= @pet.species.capitalize %></p>
+    <p><strong>Breed:</strong> <%= @pet.breed %></p>
+    <p><strong>Weight:</strong> <%= @pet.weight %> kg</p>
+    <p><strong>Date of birth:</strong> <%= @pet.date_of_birth.strftime("%d-%m-%Y") %></p>
 
-<h2>Appointments</h2>
+    <p>
+      <strong>Owner:</strong>
+      <%= link_to "#{@pet.owner.first_name} #{@pet.owner.last_name}", owner_path(@pet.owner) %>
+    </p>
 
-<ul>
-  <% @pet.appointments.each do |appointment| %>
-    <li>
-        <%= link_to appointment.date.strftime("%B %d, %Y %H:%M"), appointment_path(appointment) %>
-    </li>
-  <% end %>
-</ul>
-
-<p><%= link_to "Back to Pets", pets_path %></p>
+    <%= link_to "Back", pets_path, class: "btn btn-secondary mt-3" %>
+  </div>
+</div>

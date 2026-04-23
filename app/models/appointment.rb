@@ -3,5 +3,16 @@ class Appointment < ApplicationRecord
   belongs_to :vet
   has_many :treatments
 
-  enum :status, { scheduled: 0, completed: 1, cancelled: 2 }
+  enum :status, { scheduled: 0, in_progess: 1, completed: 2, cancelled: 3 }
+
+  validates :date, presence: true
+  validates :reason, presence: true
+  validates :pet, presence: true
+  validates :vet, presence: true
+  validates :status, presence: true
+
+  scope :upcoming, -> { where("date >= ?", Time.current) }
+  scope :past, -> { where("date < ?", Time.current) }
+
+
 end

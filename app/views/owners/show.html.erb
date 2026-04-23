@@ -1,18 +1,26 @@
-<h1>Owner Details</h1>
+<h1 class="mb-4">Owner details</h1>
 
-<p><strong>Full name:</strong> <%= @owner.first_name %> <%= @owner.last_name %></p>
-<p><strong>Email:</strong> <%= @owner.email %></p>
-<p><strong>Phone:</strong> <%= @owner.phone %></p>
-<p><strong>Dress:</strong> <%= @owner.address %></p>
+<div class="card shadow-sm">
+  <div class="card-body">
+    <h4 class="card-title mb-3">
+      <%= @owner.first_name %> <%= @owner.last_name %>
+    </h4>
 
-<h2>Vets</h2>
+    <p><strong>Email:</strong> <%= @owner.email %></p>
+    <p><strong>Phone:</strong> <%= @owner.phone %></p>
+    <p><strong>Address:</strong> <%= @owner.address %></p>
 
-<ul>
-  <% @owner.pets.each do |pet| %>
-    <li>
-      <%= link_to pet.name, pet_path(pet) %>
-    </li>
-  <% end %>
-</ul>
+    <hr>
 
-<p><%= link_to "Back to Owners", owners_path %></p>
+    <h5>Pets</h5>
+    <ul>
+      <% @owner.pets.each do |pet| %>
+        <li>
+          <%= link_to pet.name, pet_path(pet) %>
+        </li>
+      <% end %>
+    </ul>
+
+    <%= link_to "Back", owners_path, class: "btn btn-secondary mt-3" %>
+  </div>
+</div>
